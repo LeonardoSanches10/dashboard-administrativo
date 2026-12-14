@@ -46,3 +46,10 @@ function media(numeros) {
 function corCss(nome) {
   return getComputedStyle(document.documentElement).getPropertyValue(nome).trim();
 }
+
+// Cada parte do painel (indicadores, gráficos, tabelas) se registra aqui
+// e é chamada pelo app.js sempre que o período ou a fonte mudam.
+const renderizadores = [];
+function aoAtualizar(funcao) {
+  renderizadores.push(funcao);
+}

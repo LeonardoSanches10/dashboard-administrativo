@@ -10,12 +10,6 @@ const Painel = {
   chamados: [],
 };
 
-// Cada parte do painel (indicadores, gráficos, tabelas) se registra aqui
-const renderizadores = [];
-function aoAtualizar(funcao) {
-  renderizadores.push(funcao);
-}
-
 function carregarFonte() {
   Painel.chamados = FONTES[Painel.fonte].carregar();
 }
