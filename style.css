@@ -103,3 +103,9 @@ tbody tr:hover { background: #f8fafc; }
   .grade-graficos { grid-template-columns: 1fr; }
   .area-grafico, .cartao.largo .area-grafico { height: 240px; }
 }
+
+[hidden] { display: none !important; }
+
+/* Tabelas dentro dos cartões: números numa linha só e rolagem lateral se faltar espaço */
+.cartao .rolagem { overflow-x: auto; }
+td.numero, th.numero { white-space: nowrap; }

@@ -43,6 +43,11 @@
 
     <p class="resumo-fonte" id="resumo-fonte" aria-live="polite"></p>
 
+    <div class="aviso-vazio" id="aviso-vazio" hidden>
+      <p><strong>Nenhum chamado encontrado no seu HelpDesk.</strong></p>
+      <p>Abra alguns chamados no <a href="../sistema-de-chamados/">Sistema de Chamados</a> (no mesmo navegador) ou escolha a fonte "Demonstração".</p>
+    </div>
+
     <section class="indicadores" id="indicadores" aria-label="Indicadores principais"></section>
 
     <section class="grade-graficos" aria-label="Gráficos">
@@ -82,7 +87,33 @@
         </details>
       </article>
     </section>
-    <!-- tabelas -->
+    <section class="grade-graficos" aria-label="Tabelas">
+      <article class="cartao">
+        <h2>Desempenho por técnico</h2>
+        <p class="subtitulo">Resolvidos no período. Pendentes = fila atual de cada um.</p>
+        <div class="rolagem">
+          <table>
+            <thead>
+              <tr><th>Técnico</th><th class="numero">Resolvidos</th><th class="numero">Tempo médio</th><th class="numero">SLA cumprido</th><th class="numero">Pendentes</th></tr>
+            </thead>
+            <tbody id="corpo-tecnicos"></tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="cartao">
+        <h2>Chamados com SLA estourado</h2>
+        <p class="subtitulo" id="total-estourados"></p>
+        <div class="rolagem">
+          <table>
+            <thead>
+              <tr><th>Nº</th><th>Resumo</th><th>Prioridade</th><th>Técnico</th><th class="numero">Atraso</th></tr>
+            </thead>
+            <tbody id="corpo-estourados"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
   </main>
 
   <footer class="rodape container">
@@ -95,7 +126,7 @@
   <script src="js/metricas.js"></script>
   <script src="js/indicadores.js"></script>
   <script src="js/graficos.js"></script>
-  <!-- scripts -->
+  <script src="js/tabelas.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

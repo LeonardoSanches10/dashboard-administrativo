@@ -87,7 +87,7 @@ function gerarDemonstracao(dias = 180) {
       // Tempo de resolução: uma fração do SLA, maior para técnicos mais lentos.
       // Às vezes passa do prazo, como na vida real.
       const fator = (0.1 + aleatorio() * 1.0) * PERFIL_TECNICO[tecnico].velocidade;
-      const esquecido = aleatorio() < 0.015; // alguns ficam parados no backlog
+      const esquecido = d < 30 && aleatorio() < 0.02; // alguns recentes ficam parados no backlog
       const resolvido = esquecido ? null : criado + SLA_HORAS[prioridade] * fator * UMA_HORA;
       const pendente = !resolvido || resolvido > agora;
 
