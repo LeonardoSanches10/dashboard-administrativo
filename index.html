@@ -6,6 +6,15 @@
   <title>Dashboard Administrativo · HelpDesk</title>
   <meta name="description" content="Painel de indicadores do suporte de TI: volume de chamados, tempo de resolução, cumprimento de SLA e desempenho por técnico.">
   <link rel="stylesheet" href="style.css">
+  <script>
+    // Aplica o tema antes de desenhar a página, para não "piscar" claro
+    // ao abrir no modo escuro. Sem escolha salva, segue o sistema.
+    (function () {
+      var salvo = localStorage.getItem('dashboard:tema');
+      var escuro = salvo ? salvo === 'escuro' : matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.tema = escuro ? 'escuro' : 'claro';
+    })();
+  </script>
 </head>
 <body>
   <header class="topo">
@@ -17,7 +26,13 @@
           <small>Indicadores do suporte de TI</small>
         </div>
       </div>
-      <a class="link-topo" href="../sistema-de-chamados/">Abrir o HelpDesk ↗</a>
+      <div class="acoes-topo">
+        <a class="link-topo" href="../sistema-de-chamados/">Abrir o HelpDesk ↗</a>
+        <button class="interruptor" id="alternar-tema" type="button" role="switch" aria-checked="false" aria-label="Modo escuro">
+          <span class="rotulo-tema" aria-hidden="true">Modo escuro</span>
+          <span class="trilho" aria-hidden="true"><span class="botao-redondo">☀️</span></span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -127,6 +142,7 @@
   <script src="js/indicadores.js"></script>
   <script src="js/graficos.js"></script>
   <script src="js/tabelas.js"></script>
+  <script src="js/tema.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

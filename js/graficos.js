@@ -166,6 +166,17 @@ function graficoSla(chamados, periodo) {
   );
 }
 
+// Ao trocar o tema, as cores mudam no CSS: apaga os gráficos para que
+// sejam criados de novo lendo as cores novas.
+function recriarGraficos() {
+  if (!window.Chart) return;
+  Object.keys(graficos).forEach((id) => {
+    graficos[id].destroy();
+    delete graficos[id];
+  });
+  configurarChart();
+}
+
 // ---------- Registro ----------
 if (window.Chart) {
   configurarChart();
